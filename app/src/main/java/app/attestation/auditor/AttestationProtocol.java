@@ -777,7 +777,7 @@ class AttestationProtocol {
             throws GeneralSecurityException {
         for (int i = 1; i < certChain.length; ++i) {
             try {
-                if (i == 1 || i == certChain.length - 1 || !hasPersistentKey) {
+                if (i == 1 || !hasPersistentKey) {
                     ((X509Certificate) certChain[i - 1]).checkValidity();
                 }
                 certChain[i - 1].verify(certChain[i].getPublicKey());
