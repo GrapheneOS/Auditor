@@ -965,8 +965,8 @@ class AttestationProtocol {
                 throw new GeneralSecurityException("App version downgraded");
             }
             final int pinnedAppVariant = preferences.getInt(KEY_PINNED_APP_VARIANT, 0);
-            if (verified.appVariant < pinnedAppVariant) {
-                throw new GeneralSecurityException("App version downgraded");
+            if (verified.appVariant != pinnedAppVariant) {
+                throw new GeneralSecurityException("App variant mismatch");
             }
             if (verified.securityLevel != preferences.getInt(KEY_PINNED_SECURITY_LEVEL,
                     ParsedAttestationRecord.securityLevelToInt(ParsedAttestationRecord.SecurityLevel.TRUSTED_ENVIRONMENT))) {
