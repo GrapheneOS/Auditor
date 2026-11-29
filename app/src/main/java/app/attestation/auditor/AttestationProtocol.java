@@ -988,7 +988,6 @@ class AttestationProtocol {
                 editor.putInt(KEY_PINNED_BOOT_PATCH_LEVEL, verified.bootPatchLevel);
             }
             editor.putInt(KEY_PINNED_APP_VERSION, verified.appVersion);
-            editor.putInt(KEY_PINNED_APP_VARIANT, verified.appVariant);
             editor.putInt(KEY_PINNED_SECURITY_LEVEL, verified.securityLevel); // new field
             editor.putLong(KEY_VERIFIED_TIME_LAST, System.currentTimeMillis());
             editor.apply();
