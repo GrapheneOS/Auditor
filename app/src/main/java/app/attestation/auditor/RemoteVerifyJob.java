@@ -14,6 +14,7 @@ import android.os.Build;
 import android.text.Html;
 import android.text.Spanned;
 import android.util.Log;
+import android.util.SparseArray;
 
 import androidx.preference.PreferenceManager;
 
@@ -68,11 +69,13 @@ public class RemoteVerifyJob extends JobService {
     private static final String NOTIFICATION_CHANNEL_FAILURE_ID = "remote_verification_failure_2";
     private static final String NOTIFICATION_CHANNEL_FAILURE_ID_OLD = "remote_verification_failure";
 
+    private record Task(Future<?> future, AtomicBoolean stopped) {
+    }
+
     private final ModernTLSSocketFactory tlsSocketFactory = new ModernTLSSocketFactory();
 
     static final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private Future<?> task;
-    private AtomicBoolean taskStopped;
+    private final SparseArray<Task> tasks = new SparseArray<>();
 
     static boolean isEnabled(final Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context).contains(KEY_USER_ID);
@@ -147,8 +150,7 @@ public class RemoteVerifyJob extends JobService {
     @Override
     public boolean onStartJob(final JobParameters params) {
         final AtomicBoolean stopped = new AtomicBoolean();
-        taskStopped = stopped;
-        task = executor.submit(() -> {
+        final Future<?> future = executor.submit(() -> {
             final Context context = RemoteVerifyJob.this;
             boolean failure = false;
             HttpsURLConnection connection = null;
@@ -274,13 +276,17 @@ public class RemoteVerifyJob extends JobService {
 
             jobFinished(params, failure);
         });
+        tasks.put(params.getJobId(), new Task(future, stopped));
         return true;
     }
 
     @Override
     public boolean onStopJob(final JobParameters params) {
-        taskStopped.set(true);
-        task.cancel(true);
+        final int jobId = params.getJobId();
+        final Task task = tasks.get(jobId);
+        tasks.remove(jobId);
+        task.stopped().set(true);
+        task.future().cancel(true);
         return true;
     }
 }
