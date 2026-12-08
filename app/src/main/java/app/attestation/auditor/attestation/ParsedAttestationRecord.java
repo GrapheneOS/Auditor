@@ -42,7 +42,7 @@ import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 
 /** Java representation of Key Attestation extension data. */
-public class ParsedAttestationRecord {
+public final class ParsedAttestationRecord {
 
   public final int attestationVersion;
   public final SecurityLevel attestationSecurityLevel;
@@ -123,7 +123,7 @@ public class ParsedAttestationRecord {
     throw new KeyDescriptionMissingException("Couldn't find the keystore attestation extension data.");
   }
 
-  public static class KeyDescriptionMissingException extends Exception {
+  public static final class KeyDescriptionMissingException extends Exception {
     private KeyDescriptionMissingException(final String message) {
       super(message);
     }

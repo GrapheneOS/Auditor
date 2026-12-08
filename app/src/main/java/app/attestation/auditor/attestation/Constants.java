@@ -16,7 +16,7 @@
 package app.attestation.auditor.attestation;
 
 /** Key Attestation constants */
-public class Constants {
+public final class Constants {
 
   // The Google root public key corresponding to the private key that must
   // have been used to self-sign the root of a real attestation certificate

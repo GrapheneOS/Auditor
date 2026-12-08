@@ -44,7 +44,7 @@ import org.json.JSONObject;
 
 import app.attestation.auditor.AttestationProtocol.AttestationResult;
 
-public class RemoteVerifyJob extends JobService {
+public final class RemoteVerifyJob extends JobService {
     private static final String TAG = "RemoteVerifyJob";
     private static final int PERIODIC_JOB_ID = 0;
     private static final int FIRST_RUN_JOB_ID = 1;

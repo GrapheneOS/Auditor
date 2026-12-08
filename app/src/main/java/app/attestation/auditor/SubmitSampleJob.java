@@ -40,7 +40,7 @@ import javax.net.ssl.HttpsURLConnection;
 
 import org.grapheneos.tls.ModernTLSSocketFactory;
 
-public class SubmitSampleJob extends JobService {
+public final class SubmitSampleJob extends JobService {
     private static final String TAG = "SubmitSampleJob";
     private static final int JOB_ID = 2;
     private static final String SUBMIT_URL = RemoteVerifyJob.BASE_URL + "submit";

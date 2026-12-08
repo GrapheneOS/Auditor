@@ -56,7 +56,7 @@ import java.util.zip.DataFormatException;
 
 import app.attestation.auditor.databinding.ActivityAttestationBinding;
 
-public class AttestationActivity extends AppCompatActivity {
+public final class AttestationActivity extends AppCompatActivity {
     private static final String TAG = "AttestationActivity";
 
     private static final String TUTORIAL_URL = "https://" + RemoteVerifyJob.DOMAIN + "/tutorial";

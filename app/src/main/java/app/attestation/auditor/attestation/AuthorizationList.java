@@ -95,7 +95,7 @@ import org.bouncycastle.asn1.DERTaggedObject;
  * set of expected values to verify that a key pair is still valid for use in your app.
  */
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-public class AuthorizationList {
+public final class AuthorizationList {
   /** Specifies the types of user authenticators that may be used to authorize this key. */
   public enum UserAuthType {
     USER_AUTH_TYPE_NONE,

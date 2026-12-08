@@ -34,7 +34,7 @@ import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 
 /** This collection of values defines key information about the device's status. */
-public class RootOfTrust {
+public final class RootOfTrust {
 
   public final byte[] verifiedBootKey;
   public final boolean deviceLocked;

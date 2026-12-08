@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 /**
  * Allow for backwards-compatible APIs usage of Google's attestation library in Android, without the need to use JDK 17 APIs.
  */
-class Utils {
+final class Utils {
 
     // java.util.stream.Stream#ofNullable in JDK 17/API 34
     static <T> Stream<T> streamOfNullable(T t) {

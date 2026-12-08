@@ -11,7 +11,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 
-public class ModernTLSSocketFactory extends SSLSocketFactory {
+public final class ModernTLSSocketFactory extends SSLSocketFactory {
     private final SSLSocketFactory wrapped;
 
     public ModernTLSSocketFactory() {

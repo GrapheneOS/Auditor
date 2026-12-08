@@ -42,7 +42,7 @@ import org.bouncycastle.asn1.DERSet;
  *
  * <p>The Attestation Application ID data from KeyMint will not exceed 1K bytes.
  */
-public class AttestationApplicationId {
+public final class AttestationApplicationId {
   public final List<AttestationPackageInfo> packageInfos;
   public final List<byte[]> signatureDigests;
 
@@ -109,7 +109,7 @@ public class AttestationApplicationId {
   }
 
   /** Provides package's name and version number. */
-  public static class AttestationPackageInfo {
+  public static final class AttestationPackageInfo {
     public final String packageName;
     public final long version;
 

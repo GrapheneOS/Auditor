@@ -79,7 +79,7 @@ import static android.security.keystore.KeyProperties.DIGEST_SHA256;
 import static androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK;
 import static androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS;
 
-class AttestationProtocol {
+final class AttestationProtocol {
     private static final String TAG = "AttestationProtocol";
 
     // Settings.Global.ADD_USERS_WHEN_LOCKED is a private API
