@@ -9,6 +9,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.ApplicationInfoFlags;
+import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SecurityStateManager;
@@ -1133,43 +1134,30 @@ final class AttestationProtocol {
             final Duration duration = Duration.ofSeconds(autoRebootSeconds);
             final StringBuilder autoRebootValueStrBuilder = new StringBuilder();
 
-            final long hoursDuration = duration.toHours();
-            if (hoursDuration > 1) {
-                autoRebootValueStrBuilder.append(
-                        context.getString(R.string.auto_reboot_hours_plural_value, hoursDuration));
-            } else if (hoursDuration == 1) {
-                autoRebootValueStrBuilder.append(
-                        context.getString(R.string.auto_reboot_one_hour));
+            final Resources resources = context.getResources();
+
+            final int hoursDuration = Math.toIntExact(duration.toHours());
+            if (hoursDuration > 0) {
+                autoRebootValueStrBuilder.append(resources.getQuantityString(
+                        R.plurals.auto_reboot_hours, hoursDuration, hoursDuration));
             }
 
             final int minutesPart = duration.toMinutesPart();
-            if (minutesPart > 1) {
+            if (minutesPart > 0) {
                 if (autoRebootValueStrBuilder.length() != 0) {
                     autoRebootValueStrBuilder.append(", ");
                 }
-                autoRebootValueStrBuilder.append(
-                        context.getString(R.string.auto_reboot_minutes_plural_value, minutesPart));
-            } else if (minutesPart == 1) {
-                if (autoRebootValueStrBuilder.length() != 0) {
-                    autoRebootValueStrBuilder.append(", ");
-                }
-                autoRebootValueStrBuilder.append(
-                        context.getString(R.string.auto_reboot_one_minute));
+                autoRebootValueStrBuilder.append(resources.getQuantityString(
+                        R.plurals.auto_reboot_minutes, minutesPart, minutesPart));
             }
 
             final int secondsPart = duration.toSecondsPart();
-            if (secondsPart > 1) {
+            if (secondsPart > 0) {
                 if (autoRebootValueStrBuilder.length() != 0) {
                     autoRebootValueStrBuilder.append(", ");
                 }
-                autoRebootValueStrBuilder.append(
-                        context.getString(R.string.auto_reboot_seconds_plural_value, secondsPart));
-            } else if (secondsPart == 1) {
-                if (autoRebootValueStrBuilder.length() != 0) {
-                    autoRebootValueStrBuilder.append(", ");
-                }
-                autoRebootValueStrBuilder.append(
-                        context.getString(R.string.auto_reboot_one_second));
+                autoRebootValueStrBuilder.append(resources.getQuantityString(
+                        R.plurals.auto_reboot_seconds, secondsPart, secondsPart));
             }
 
             autoRebootValueString = autoRebootValueStrBuilder.toString();
