@@ -1,11 +1,11 @@
 plugins {
-    id("com.android.application") version "9.0.0" apply false
+    id("com.android.application") version "9.5.3" apply false
 }
 
 buildscript {
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.10")
-        classpath("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.6")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+        classpath("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.15")
     }
 }
 

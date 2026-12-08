@@ -38,8 +38,8 @@ android {
         }
     }
 
-    compileSdk = 36
-    buildToolsVersion = "36.1.0"
+    compileSdk = 37
+    buildToolsVersion = "37.0.0"
     ndkVersion = "30.0.16248370"
 
     namespace = "app.attestation.auditor"
@@ -95,9 +95,9 @@ android {
 }
 
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("androidx.biometric:biometric:1.1.0")
-    implementation("androidx.core:core:1.18.0")
+    implementation("androidx.appcompat:appcompat:1.8.0")
+    implementation("androidx.biometric:biometric:1.4.0")
+    implementation("androidx.core:core:1.19.1")
     implementation("androidx.preference:preference:1.2.1")
 
     implementation("com.google.android.material:material:1.14.0")
@@ -105,7 +105,7 @@ dependencies {
     implementation("com.google.zxing:core:3.5.4")
     implementation("org.bouncycastle:bcprov-jdk18on:1.87")
 
-    val cameraVersion = "1.6.1"
+    val cameraVersion = "1.7.0"
     implementation("androidx.camera:camera-core:$cameraVersion")
     implementation("androidx.camera:camera-camera2:$cameraVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraVersion")
