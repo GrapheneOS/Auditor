@@ -29,6 +29,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -570,7 +571,7 @@ public class AttestationActivity extends AppCompatActivity {
     }
 
     private void launchQrScannerActivity() {
-        QRScannerActivityLauncher.launch(new Intent(this, QRScannerActivity.class));
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        QRScannerActivityLauncher.launch(new Intent(this, QRScannerActivity.class),
+                ActivityOptionsCompat.makeCustomAnimation(this, android.R.anim.fade_in, android.R.anim.fade_out));
     }
 }
