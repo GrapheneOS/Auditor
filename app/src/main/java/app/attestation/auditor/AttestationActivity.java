@@ -101,9 +101,7 @@ public final class AttestationActivity extends AppCompatActivity {
                     if (intent != null) {
                         final String contents = intent.getStringExtra(QRScannerActivity.EXTRA_SCAN_RESULT);
                         if (contents == null) {
-                            if (stage == Stage.Auditee) {
-                                stage = Stage.None;
-                            }
+                            resetStageForCancelledScan();
                             return;
                         }
                         final byte[] contentsBytes;
@@ -142,12 +140,10 @@ public final class AttestationActivity extends AppCompatActivity {
                             throw new RuntimeException("received unexpected scan result");
                         }
                     } else {
-                        if (stage == Stage.Auditee) {
-                            stage = Stage.None;
-                        }
+                        resetStageForCancelledScan();
                     }
-                } else if (stage == Stage.Auditee || stage == Stage.EnableRemoteVerify) {
-                    stage = Stage.None;
+                } else {
+                    resetStageForCancelledScan();
                 }
             });
 
@@ -427,6 +423,12 @@ public final class AttestationActivity extends AppCompatActivity {
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.RGB_565);
     }
 
+    private void resetStageForCancelledScan() {
+        if (stage == Stage.Auditee || stage == Stage.EnableRemoteVerify) {
+            stage = Stage.None;
+        }
+    }
+
     @SuppressLint("InlinedApi")
     private void startQrScanner() {
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -452,9 +454,7 @@ public final class AttestationActivity extends AppCompatActivity {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startQrScanner();
             } else {
-                if (stage == Stage.Auditee || stage == Stage.EnableRemoteVerify) {
-                    stage = Stage.None;
-                }
+                resetStageForCancelledScan();
                 snackbar.setText(R.string.camera_permission_denied).show();
             }
         } else if (requestCode == PERMISSIONS_REQUEST_POST_NOTIFICATIONS_REMOTE_VERIFY) {
