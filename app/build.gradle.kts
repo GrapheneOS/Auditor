@@ -47,7 +47,7 @@ android {
     defaultConfig {
         applicationId = "app.attestation.auditor"
         minSdk = 33
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 93
         versionName = versionCode.toString()
     }
