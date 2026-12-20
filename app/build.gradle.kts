@@ -102,7 +102,7 @@ dependencies {
 
     implementation("com.google.android.material:material:1.14.0")
     implementation("com.google.guava:guava:33.8.0-android")
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
     implementation("org.bouncycastle:bcprov-jdk18on:1.87")
 
     val cameraVersion = "1.7.0"
